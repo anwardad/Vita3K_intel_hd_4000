@@ -765,6 +765,10 @@ bool VKState::create(std::unique_ptr<renderer::State> &state, const Config &conf
         }
         support_memory_mapping &= support_standard_layout;
 
+        if (!support_memory_mapping) {
+            LOG_INFO("Vulkan: direct guest-memory mapping is unavailable; using the portable upload-buffer path");
+        }
+
 #ifdef __APPLE__
         // we need to make a copy of the vertex buffer for moltenvk, so disable memory mapping
         support_memory_mapping = false;
@@ -1036,6 +1040,9 @@ bool VKState::create(std::unique_ptr<renderer::State> &state, const Config &conf
     // The FSR storage shaders write rgba8; BGRA8 swapchain views are not format-compatible.
     support_fsr &= screen_renderer.surface_format.format == vk::Format::eR8G8B8A8Unorm;
     support_fsr &= static_cast<bool>(physical_device.getFormatProperties(screen_renderer.surface_format.format).optimalTilingFeatures & vk::FormatFeatureFlagBits::eStorageImage);
+    if (!support_fsr) {
+        LOG_INFO("Vulkan: FP16 or compatible RGBA8 storage-swapchain support is unavailable; FidelityFX Super Resolution is disabled");
+    }
 
     return init();
 }
