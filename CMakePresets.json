@@ -148,6 +148,17 @@
       }
     },
     {
+      "name": "ci-linux-clang-appimage-legacy-x64",
+      "inherits": "ci-linux-clang-appimage",
+      "displayName": "Legacy x86-64 Linux AppImage (SSE2 baseline)",
+      "description": "CI build for older x86-64 CPUs. Keep generic code at the x86-64/SSE2 baseline while Dynarmic performs runtime CPU feature detection.",
+      "cacheVariables": {
+        "CMAKE_C_FLAGS": "-march=x86-64 -mtune=generic",
+        "CMAKE_CXX_FLAGS": "-march=x86-64 -mtune=generic",
+        "DYNARMIC_ENABLE_CPU_FEATURE_DETECTION": true
+      }
+    },
+    {
       "name": "linux-ninja-gnu",
       "inherits": "linux-ninja",
       "displayName": "Linux with Ninja and GNU GCC",
