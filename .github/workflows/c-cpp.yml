@@ -225,7 +225,7 @@ jobs:
           - platform: linux-x64
             runs_on: ubuntu-26.04
             arch: x86_64
-            cmake_preset: ci-linux-clang-appimage
+            cmake_preset: ci-linux-clang-appimage-legacy-x64
             cache_path: ~/.cache/ccache
             qt_install_deps: 'true'
 
